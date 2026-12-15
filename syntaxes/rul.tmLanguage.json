@@ -1,0 +1,155 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Rul",
+  "scopeName": "source.rul",
+  "fileTypes": [
+    "rul"
+  ],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#directives" },
+    { "include": "#capabilities" },
+    { "include": "#control_opcodes" },
+    { "include": "#opcodes" },
+    { "include": "#types_and_lanes" },
+    { "include": "#attributes" },
+    { "include": "#namespaced_symbols" },
+    { "include": "#ssa_variables" },
+    { "include": "#constants_and_numbers" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.rul",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.rul",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.rul",
+              "match": "\\\\(?:[\"\\\\/bfnrt0]|x[0-9A-Fa-f]{2}|u\\{[0-9A-Fa-f]{1,6}\\})"
+            }
+          ]
+        }
+      ]
+    },
+    "directives": {
+      "patterns": [
+        {
+          "name": "keyword.control.directive.rul",
+          "match": "^\\s*\\b(cap|default|arena|export|import|c_export|data\\s+seg|br_table|call_table|chan|ffi|proof|const|record|node|output)\\b"
+        },
+        {
+          "name": "keyword.other.declaration.rul",
+          "match": "\\b(region|func|hex|utf8|cstr)\\b"
+        }
+      ]
+    },
+    "capabilities": {
+      "patterns": [
+        {
+          "name": "constant.language.capability.rul",
+          "match": "\\b(NONE|DIVERGE|FS_READ|FS_WRITE|NET_RING|NET|CLOCK|STDIO|TASK|FFI|GPU_DISPATCH|STORAGE_DMA)\\b"
+        }
+      ]
+    },
+    "control_opcodes": {
+      "patterns": [
+        {
+          "name": "keyword.control.flow.rul",
+          "match": "\\b(Func|Block|Loop|If|Else|End|BrIf|BrTable|Br|CallIndirect|CallArg|Call|FfiCall|FfiBuf|TaskSpawn|TaskJoin|TaskSelf|SysExit|AssertContract)\\b"
+        }
+      ]
+    },
+    "opcodes": {
+      "patterns": [
+        {
+          "name": "support.function.opcode.rul",
+          "match": "\\b(ArenaInput|ArenaSlice|ArenaMutate|ConstF64|ConstI64|ConstDataLen|ConstDataLoad|LocalGet|LocalSet|Add|Sub|Mul|Div|Rem|BitAnd|BitOr|BitXor|Shl|ShrS|ShrU|Min|Max|Abs|Sqrt|Floor|Ceil|Ln|Exp|Fma|Cast|CmpGt|CmpLt|CmpEq|CmpGe|CmpLe|CmpNe|MaskAnd|MaskOr|MaskNot|SelectZero|Select|FilterCompact|ReduceSum|ReduceMax|ReduceMin|Gather|RingEnqueue|RegionNew|RegionLen|RegionCap|RegionGrow|RegionFree|RegionLoad|RegionStore|RegionLease|RegionEndLease|RegionMove|RegionDrop|RegionColumnStore|RegionColumn|ChanSendRegion|ChanRecvRegion|ChanBindEventfd|ChanTrySend|ChanTryRecv|ChanSend|ChanRecv|ChanClose|SysArgc|SysArgLen|SysArgCopy|SysRead|SysWrite|SysOpen|SysClose|SysStatSize|SysClockMonoNs|SysClockRealNs|SysSleepNs|SysSocket|SysBind|SysListen|SysAccept|SysConnect|SysSendTo|SysRecvFrom|SysSetNonblock|SysSetReuseAddr|SysSetReusePort|SysShutdown|SysUnlink|SysMkdir|SysRename|SysFsync|SysEpollCreate|SysEpollCtl|SysEpollWait|SysEventfd|SysCpuCount)\\b"
+        }
+      ]
+    },
+    "types_and_lanes": {
+      "patterns": [
+        {
+          "name": "storage.type.lane.rul",
+          "match": "\\b(f64x1|f64x4|f64x8|i64x1|u8x1|maskx1|maskx4|maskx8)\\b"
+        },
+        {
+          "name": "storage.type.primitive.rul",
+          "match": "\\b(i64|f64|u8|void|none|ptr_ro|ptr_mut|plain|input|output|owned|leased|moved|uninit|pure|simd|l1|mc)\\b"
+        }
+      ]
+    },
+    "attributes": {
+      "patterns": [
+        {
+          "name": "entity.other.attribute-name.rul",
+          "match": "\\b(fg|pol|proof|tok|rule|target|lo|hi|witness|func|slot|pre|post|lib|sym|params|ret|worker_safe|len|lane|mut|align|ver|const_i64|const|a|b|c|d)(?==)"
+        },
+        {
+          "name": "support.type.proof-rule.rul",
+          "match": "\\b(slice_bounds|gather_bounds|non_zero_divisor|finite_range|contract_true|loop_bound|region_decl|region_index_in_bounds|func_sig|func_region_effect|const_data_seg|br_table_seg|call_table_seg|chan_decl|func_proof_base)\\b"
+        }
+      ]
+    },
+    "namespaced_symbols": {
+      "patterns": [
+        {
+          "name": "entity.name.function.rul",
+          "match": "\\b[A-Za-z_][A-Za-z0-9_]*::[A-Za-z_][A-Za-z0-9_]*\\b"
+        }
+      ]
+    },
+    "ssa_variables": {
+      "patterns": [
+        {
+          "name": "variable.other.ssa.rul",
+          "match": "\\$[A-Za-z0-9_]+"
+        }
+      ]
+    },
+    "constants_and_numbers": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.rul",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "constant.numeric.hex.rul",
+          "match": "\\b0[xX][0-9A-Fa-f_]+\\b"
+        },
+        {
+          "name": "constant.numeric.float.rul",
+          "match": "-?\\b\\d+\\.\\d+(?:[eE][+-]?\\d+)?\\b"
+        },
+        {
+          "name": "constant.numeric.integer.rul",
+          "match": "-?\\b\\d[0-9_]*\\b"
+        },
+        {
+          "name": "constant.other.caps.rul",
+          "match": "\\b[A-Z][A-Z0-9_]{2,}\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.rul",
+          "match": "[=|]"
+        }
+      ]
+    }
+  }
+}

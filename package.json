@@ -1,0 +1,51 @@
+{
+  "name": "vscode-rul",
+  "displayName": "Rul Programming Language (.rul)",
+  "description": "Syntax highlighting and language configuration for Rul (.rul) — the 128-bit proof-carrying systems language for AI agents.",
+  "version": "1.3.0",
+  "publisher": "rul-lang",
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rul-lang/vscode-rul.git"
+  },
+  "homepage": "https://rul-lang.org",
+  "bugs": {
+    "url": "https://github.com/rul-lang/rul/issues"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "rul",
+    "binary-ir",
+    "ssa",
+    "proof-carrying-code",
+    "ai-agents"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "rul",
+        "aliases": [
+          "Rul",
+          "rul"
+        ],
+        "extensions": [
+          ".rul"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "rul",
+        "scopeName": "source.rul",
+        "path": "./syntaxes/rul.tmLanguage.json"
+      }
+    ]
+  }
+}
